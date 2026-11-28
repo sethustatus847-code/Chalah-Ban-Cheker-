@@ -1,0 +1,9 @@
+{
+  "name": "whatsapp-ban-checker-pro",
+  "version": "1.0.0",
+  "description": "Single-number WhatsApp status checker",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.21.2" },
+  "engines": { "node": ">=18" }
+}

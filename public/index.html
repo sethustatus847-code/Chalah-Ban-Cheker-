@@ -1,62 +1,257 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#07110f" />
-  <title>Chalah Ban Checker Pro</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b18">
+
+    <title>WhatsApp Ban Checker Pro</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="#"><span class="brand-icon">W</span><span>WA<span class="green">CHECK</span><small>STATUS INTELLIGENCE</small></span></a>
-    <span class="live"><i></i> SYSTEM ONLINE</span>
-  </header>
 
-  <main>
+<div class="bg-grid"></div>
+<div class="glow glow-blue"></div>
+<div class="glow glow-purple"></div>
+
+<header class="topbar">
+
+    <a class="brand" href="#">
+        <span class="brand-mark">W<span>✓</span></span>
+
+        <span class="brand-name">
+            WA<span>CHECK</span>
+            <small>ACCOUNT STATUS SCANNER</small>
+        </span>
+    </a>
+
+    <div class="system-status">
+        <i></i> SYSTEM ONLINE
+    </div>
+
+</header>
+
+<main class="page">
+
     <section class="hero">
-      <div class="eyebrow"><span></span> WHATSAPP ACCOUNT STATUS TOOL</div>
-      <h1>Know your account<br><em>status.</em></h1>
-      <p class="sub">Check a WhatsApp number and view the status details returned by the status provider.</p>
 
-      <div class="checker panel">
-        <label for="phone">PHONE NUMBER <span>INTERNATIONAL FORMAT</span></label>
-        <div class="input-wrap"><span class="plus">＋</span><input id="phone" type="tel" inputmode="tel" placeholder="94 77 123 4567" autocomplete="tel" maxlength="20"><button id="clearBtn" class="clear" type="button" aria-label="Clear">×</button></div>
-        <div class="hint">Include country code. Example: +94771234567</div>
-        <button id="checkBtn" class="check-btn"><span class="btn-label">CHECK NUMBER</span><span class="arrow">↗</span></button>
-        <div class="privacy">⌑ &nbsp; Only check numbers you own or have permission to check.</div>
-      </div>
-
-      <section id="result" class="result panel hidden" aria-live="polite">
-        <div class="result-head"><div><div class="eyebrow">CHECK RESULT</div><h2 id="resultTitle">Status result</h2></div><span id="statusBadge" class="badge">UNKNOWN</span></div>
-        <div class="number-line"><span>NUMBER</span><strong id="resultNumber">—</strong></div>
-        <div class="details">
-          <div class="detail"><span>BAN TYPE</span><strong id="banType">Not provided</strong></div>
-          <div class="detail"><span>BAN DATE</span><strong id="banDate">Not provided</strong></div>
-          <div class="detail"><span>BAN TIME</span><strong id="banTime">Not provided</strong></div>
-          <div class="detail"><span>VIOLATION TYPE</span><strong id="violationType">Not provided</strong></div>
-          <div class="detail"><span>VIOLATION REASON</span><strong id="violationReason">Not provided</strong></div>
-          <div class="detail"><span>APPEAL STATUS</span><strong id="appealStatus">Not provided</strong></div>
-          <div class="detail"><span>CAN APPEAL</span><strong id="canAppeal">Not provided</strong></div>
-          <div class="detail"><span>REQUEST ID</span><strong id="requestId">Not provided</strong></div>
+        <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            WHATSAPP STATUS INTELLIGENCE
+            <span class="eyebrow-line"></span>
         </div>
-        <p id="resultNote" class="result-note"></p>
-        <details class="raw"><summary>View raw API response</summary><pre id="rawJson"></pre></details>
-      </section>
-      <p id="error" class="error hidden" role="alert"></p>
+
+        <h1>
+            Check Your <span>WhatsApp</span><br>
+            Account Status
+        </h1>
+
+        <p class="intro">
+            Enter a phone number to check the status reported by the status provider.
+        </p>
+
+        <!-- CHECKER -->
+
+        <section class="checker panel">
+
+            <div class="panel-topline"></div>
+
+            <div class="section-label">
+                <span class="label-icon">⌕</span>
+                NUMBER LOOKUP
+                <span class="label-tag">SINGLE CHECK</span>
+            </div>
+
+            <label for="phone">PHONE NUMBER</label>
+
+            <div class="input-wrap">
+
+                <span class="country-prefix">🌐</span>
+
+                <input
+                    id="phone"
+                    type="tel"
+                    inputmode="tel"
+                    autocomplete="tel"
+                    value="+94"
+                    placeholder="+94 77 123 4567"
+                    maxlength="17"
+                >
+
+                <button id="clearBtn" class="clear" type="button">
+                    ×
+                </button>
+
+            </div>
+
+            <p class="hint">
+                Sri Lanka country code (+94) is added automatically.
+                You can edit it if needed.
+            </p>
+
+            <button id="checkBtn" class="check-btn" type="button">
+
+                <span class="btn-label">CHECK NUMBER</span>
+
+                <span class="btn-arrow">↗</span>
+
+            </button>
+
+            <div class="secure-note">
+                ◆ Check only numbers you own or have permission to check.
+            </div>
+
+        </section>
+
+        <!-- RESULT -->
+
+        <section id="result" class="result panel hidden" aria-live="polite">
+
+            <div class="result-head">
+
+                <div>
+                    <div class="result-kicker">SCAN REPORT</div>
+                    <h2 id="resultTitle">Status result</h2>
+                </div>
+
+                <span id="statusBadge" class="badge">
+                    UNKNOWN
+                </span>
+
+            </div>
+
+            <div class="number-line">
+                <span>CHECKED NUMBER</span>
+                <strong id="resultNumber">—</strong>
+            </div>
+
+            <div class="details">
+
+                <div class="detail">
+                    <span>BAN TYPE</span>
+                    <strong id="banType">Not provided</strong>
+                </div>
+
+                <div class="detail">
+                    <span>BAN DATE</span>
+                    <strong id="banDate">Not provided</strong>
+                </div>
+
+                <div class="detail">
+                    <span>BAN TIME</span>
+                    <strong id="banTime">Not provided</strong>
+                </div>
+
+                <div class="detail">
+                    <span>VIOLATION TYPE</span>
+                    <strong id="violationType">Not provided</strong>
+                </div>
+
+                <div class="detail">
+                    <span>VIOLATION REASON</span>
+                    <strong id="violationReason">Not provided</strong>
+                </div>
+
+                <div class="detail">
+                    <span>APPEAL STATUS</span>
+                    <strong id="appealStatus">Not provided</strong>
+                </div>
+
+                <div class="detail">
+                    <span>CAN APPEAL</span>
+                    <strong id="canAppeal">Not provided</strong>
+                </div>
+
+                <div class="detail">
+                    <span>REQUEST ID</span>
+                    <strong id="requestId">Not provided</strong>
+                </div>
+
+            </div>
+
+            <p id="resultNote" class="result-note"></p>
+
+            <details class="raw">
+                <summary>View raw API response</summary>
+                <pre id="rawJson"></pre>
+            </details>
+
+        </section>
+
+        <p id="error" class="error hidden" role="alert"></p>
+
     </section>
 
-    <section class="info-grid">
-      <article class="info-card panel"><span class="info-icon">⌁</span><h3>Single lookup</h3><p>Check one international phone number at a time.</p></article>
-      <article class="info-card panel"><span class="info-icon">◷</span><h3>Provider details</h3><p>Shows ban type, date, time and appeal fields when supplied by the API.</p></article>
-      <article class="info-card panel"><span class="info-icon">⌘</span><h3>Private by design</h3><p>The upstream API address stays on the server, not in browser JavaScript.</p></article>
+    <!-- FEATURES -->
+
+    <section class="feature-row">
+
+        <article class="feature panel">
+            <span class="feature-symbol blue">⌁</span>
+            <div>
+                <h3>Single Number Check</h3>
+                <p>Look up one number at a time.</p>
+            </div>
+        </article>
+
+        <article class="feature panel">
+            <span class="feature-symbol purple">◷</span>
+            <div>
+                <h3>Detailed Report</h3>
+                <p>See provider-supplied ban details.</p>
+            </div>
+        </article>
+
+        <article class="feature panel">
+            <span class="feature-symbol cyan">⌘</span>
+            <div>
+                <h3>Protected API Route</h3>
+                <p>Requests are sent through the backend.</p>
+            </div>
+        </article>
+
     </section>
-    <footer>Independent status checker · Not affiliated with WhatsApp or Meta.<br><span>Results depend on the external provider and are not official ban or appeal decisions.</span></footer>
-  </main>
-  <script src="app.js"></script>
+
+    <footer>
+        INDEPENDENT STATUS CHECKER
+        <span>•</span>
+        NOT AFFILIATED WITH WHATSAPP / META
+        <br>
+        <small>
+            Results depend on the external provider and are not official WhatsApp decisions.
+        </small>
+    </footer>
+
+</main>
+
+<script src="app.js"></script>
+
+<script>
+    // Restore +94 after clearing the number
+    const phoneField = document.getElementById("phone");
+    const clearButton = document.getElementById("clearBtn");
+
+    clearButton.addEventListener("click", () => {
+        setTimeout(() => {
+            phoneField.value = "+94";
+            phoneField.setSelectionRange(3, 3);
+        }, 0);
+    });
+
+    // Keep +94 as the starting prefix when the field is empty
+    phoneField.addEventListener("blur", () => {
+        if (!phoneField.value.trim()) {
+            phoneField.value = "+94";
+        }
+    });
+</script>
+
 </body>
-</html>
+  </html>

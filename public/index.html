@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07110f" />
+  <title>Chalah Ban Checker Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">W</span><span>WA<span class="green">CHECK</span><small>STATUS INTELLIGENCE</small></span></a>
+    <span class="live"><i></i> SYSTEM ONLINE</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span></span> WHATSAPP ACCOUNT STATUS TOOL</div>
+      <h1>Know your account<br><em>status.</em></h1>
+      <p class="sub">Check a WhatsApp number and view the status details returned by the status provider.</p>
+
+      <div class="checker panel">
+        <label for="phone">PHONE NUMBER <span>INTERNATIONAL FORMAT</span></label>
+        <div class="input-wrap"><span class="plus">＋</span><input id="phone" type="tel" inputmode="tel" placeholder="94 77 123 4567" autocomplete="tel" maxlength="20"><button id="clearBtn" class="clear" type="button" aria-label="Clear">×</button></div>
+        <div class="hint">Include country code. Example: +94771234567</div>
+        <button id="checkBtn" class="check-btn"><span class="btn-label">CHECK NUMBER</span><span class="arrow">↗</span></button>
+        <div class="privacy">⌑ &nbsp; Only check numbers you own or have permission to check.</div>
+      </div>
+
+      <section id="result" class="result panel hidden" aria-live="polite">
+        <div class="result-head"><div><div class="eyebrow">CHECK RESULT</div><h2 id="resultTitle">Status result</h2></div><span id="statusBadge" class="badge">UNKNOWN</span></div>
+        <div class="number-line"><span>NUMBER</span><strong id="resultNumber">—</strong></div>
+        <div class="details">
+          <div class="detail"><span>BAN TYPE</span><strong id="banType">Not provided</strong></div>
+          <div class="detail"><span>BAN DATE</span><strong id="banDate">Not provided</strong></div>
+          <div class="detail"><span>BAN TIME</span><strong id="banTime">Not provided</strong></div>
+          <div class="detail"><span>VIOLATION TYPE</span><strong id="violationType">Not provided</strong></div>
+          <div class="detail"><span>VIOLATION REASON</span><strong id="violationReason">Not provided</strong></div>
+          <div class="detail"><span>APPEAL STATUS</span><strong id="appealStatus">Not provided</strong></div>
+          <div class="detail"><span>CAN APPEAL</span><strong id="canAppeal">Not provided</strong></div>
+          <div class="detail"><span>REQUEST ID</span><strong id="requestId">Not provided</strong></div>
+        </div>
+        <p id="resultNote" class="result-note"></p>
+        <details class="raw"><summary>View raw API response</summary><pre id="rawJson"></pre></details>
+      </section>
+      <p id="error" class="error hidden" role="alert"></p>
+    </section>
+
+    <section class="info-grid">
+      <article class="info-card panel"><span class="info-icon">⌁</span><h3>Single lookup</h3><p>Check one international phone number at a time.</p></article>
+      <article class="info-card panel"><span class="info-icon">◷</span><h3>Provider details</h3><p>Shows ban type, date, time and appeal fields when supplied by the API.</p></article>
+      <article class="info-card panel"><span class="info-icon">⌘</span><h3>Private by design</h3><p>The upstream API address stays on the server, not in browser JavaScript.</p></article>
+    </section>
+    <footer>Independent status checker · Not affiliated with WhatsApp or Meta.<br><span>Results depend on the external provider and are not official ban or appeal decisions.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

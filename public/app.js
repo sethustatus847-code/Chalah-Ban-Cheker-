@@ -93,3 +93,14 @@ checkBtn.addEventListener("click", checkNumber);
 phoneInput.addEventListener("keydown", event => {
   if (event.key === "Enter") checkNumber();
 });
+
+
+// ---- Visitor counter ----
+(async function trackVisit() {
+  const el = document.getElementById("visitorCount");
+  try {
+    const r = await fetch("/api/visit", { method: "POST" });
+    const d = await r.json();
+    if (d.ok) el.textContent = Number(d.visitors).toLocaleString();
+  } catch { /* leave placeholder */ }
+})();

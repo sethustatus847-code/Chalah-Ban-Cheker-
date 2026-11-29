@@ -13,6 +13,27 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        #gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+              padding:20px;background:rgba(5,8,18,.94);backdrop-filter:blur(8px);}
+        #gate.hidden{display:none;}
+        .gate-card{width:100%;max-width:400px;padding:28px 22px;border-radius:20px;text-align:center;
+              background:#0d1326;border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 60px rgba(0,0,0,.6);
+              font-family:Inter,system-ui,sans-serif;color:#fff;}
+        .gate-steps{display:flex;justify-content:center;gap:8px;margin-bottom:18px;}
+        .gate-steps i{width:34px;height:5px;border-radius:9px;background:rgba(255,255,255,.15);}
+        .gate-steps i.on{background:linear-gradient(90deg,#3b82f6,#8b5cf6);}
+        .gate-icon{font-size:42px;margin-bottom:8px;}
+        .gate-card h2{margin:0 0 8px;font-size:21px;font-weight:700;}
+        .gate-card p{margin:0 0 20px;font-size:14px;line-height:1.5;color:#94a3b8;}
+        .gate-btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;font:600 14px Inter,sans-serif;
+              letter-spacing:.04em;color:#fff;cursor:pointer;text-decoration:none;box-sizing:border-box;}
+        .gate-join{background:linear-gradient(90deg,#3b82f6,#8b5cf6);margin-bottom:10px;}
+        .gate-next{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);}
+        .gate-next:disabled{opacity:.4;cursor:not-allowed;}
+        .gate-note{margin-top:12px;font-size:12px;color:#64748b;}
+    </style>
 </head>
 
 <body>
@@ -256,6 +277,76 @@
             phoneField.value = "+94";
         }
     });
+</script>
+
+<div id="gate" class="hidden">
+    <div class="gate-card">
+        <div class="gate-steps"><i id="s1" class="on"></i><i id="s2"></i></div>
+        <div class="gate-icon" id="gIcon">🎵</div>
+        <h2 id="gTitle">Join our TikTok</h2>
+        <p id="gText">Follow our TikTok page first, then come back and continue.</p>
+        <a id="gJoin" class="gate-btn gate-join" href="#" target="_blank" rel="noopener">JOIN TIKTOK ↗</a>
+        <button id="gNext" class="gate-btn gate-next" disabled>I'VE JOINED — CONTINUE</button>
+        <div class="gate-note" id="gNote">Open the link above to unlock the next step.</div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var STEPS = [
+        { icon: "🎵", title: "Join our TikTok", text: "Follow our TikTok page first, then come back and continue.",
+          btn: "JOIN TIKTOK ↗", url: "https://www.tiktok.com/@archon_x_deadlock?_r=1&_t=ZS-9BoSptHJCR0" },
+        { icon: "💬", title: "Follow our WhatsApp Channel", text: "Now follow our WhatsApp channel, then come back and continue.",
+          btn: "FOLLOW WHATSAPP CHANNEL ↗", url: "https://whatsapp.com/channel/0029VbDrVMm5Ui2elNvHlu1w" }
+    ];
+    var KEY = "gate_done_v1";
+    var gate = document.getElementById("gate");
+    var join = document.getElementById("gJoin");
+    var next = document.getElementById("gNext");
+    var note = document.getElementById("gNote");
+    var step = 0, timer = null;
+
+    try { if (localStorage.getItem(KEY) === "1") return; } catch (e) {}
+
+    gate.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+
+    function render() {
+        var s = STEPS[step];
+        document.getElementById("gIcon").textContent = s.icon;
+        document.getElementById("gTitle").textContent = s.title;
+        document.getElementById("gText").textContent = s.text;
+        join.textContent = s.btn;
+        join.href = s.url;
+        document.getElementById("s2").className = step === 1 ? "on" : "";
+        next.disabled = true;
+        next.textContent = step === 0 ? "I'VE JOINED — CONTINUE" : "I'VE FOLLOWED — OPEN SITE";
+        note.textContent = "Open the link above to unlock the next step.";
+        clearTimeout(timer);
+    }
+
+    join.addEventListener("click", function () {
+        var left = 5;
+        note.textContent = "Unlocking in " + left + "s…";
+        clearTimeout(timer);
+        (function tick() {
+            left--;
+            if (left <= 0) { next.disabled = false; note.textContent = "Done? Tap continue."; return; }
+            note.textContent = "Unlocking in " + left + "s…";
+            timer = setTimeout(tick, 1000);
+        })();
+    });
+
+    next.addEventListener("click", function () {
+        if (next.disabled) return;
+        if (step < STEPS.length - 1) { step++; render(); return; }
+        try { localStorage.setItem(KEY, "1"); } catch (e) {}
+        gate.classList.add("hidden");
+        document.body.style.overflow = "";
+    });
+
+    render();
+})();
 </script>
 
 </body>

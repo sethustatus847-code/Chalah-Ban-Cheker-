@@ -857,3 +857,13 @@ footer small {
         letter-spacing: 1.3px;
     }
   }
+
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.visitor-count {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05);
+  font-family: "DM Mono", monospace; font-size: 11px; letter-spacing: .08em; color: #cbd5e1;
+}
+.visitor-count b { color: #fff; font-size: 13px; }
+@media (max-width: 600px) { .visitor-count span { display: none; } }

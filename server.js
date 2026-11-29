@@ -1,12 +1,67 @@
 const express = require("express");
 const path = require("path");
+const crypto = require("crypto");
+const { Pool } = require("pg");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const UPSTREAM_API = "https://wastatus-8mg57tmn.manus.space/v1/status";
 
+// ---- Visitor counter (Supabase / PostgreSQL) ----
+const pool = process.env.DATABASE_URL
+  ? new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false }, max: 5 })
+  : null;
+
+async function initDb() {
+  if (!pool) return console.warn("DATABASE_URL not set - visitor counter disabled");
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS visitors (
+      visitor_id TEXT PRIMARY KEY,
+      first_seen TIMESTAMPTZ NOT NULL DEFAULT now(),
+      last_seen  TIMESTAMPTZ NOT NULL DEFAULT now(),
+      visits     INTEGER NOT NULL DEFAULT 1
+    )`);
+}
+
+async function getCounts() {
+  const { rows } = await pool.query("SELECT COUNT(*)::int AS visitors, COALESCE(SUM(visits),0)::int AS visits FROM visitors");
+  return rows[0];
+}
+
+function readCookie(req, name) {
+  const m = (req.headers.cookie || "").match(new RegExp("(?:^|; )" + name + "=([^;]+)"));
+  return m ? m[1] : null;
+}
+
 app.disable("x-powered-by");
 app.use(express.json({ limit: "8kb" }));
+app.post("/api/visit", async (req, res) => {
+  if (!pool) return res.json({ ok: false });
+  try {
+    let id = readCookie(req, "vid");
+    const isValid = id && /^[a-f0-9]{32}$/.test(id);
+    if (!isValid) {
+      id = crypto.randomBytes(16).toString("hex");
+      res.setHeader("Set-Cookie", `vid=${id}; Max-Age=31536000; Path=/; HttpOnly; SameSite=Lax`);
+    }
+    await pool.query(
+      `INSERT INTO visitors (visitor_id) VALUES ($1)
+       ON CONFLICT (visitor_id) DO UPDATE SET visits = visitors.visits + 1, last_seen = now()`,
+      [id]
+    );
+    res.json({ ok: true, ...(await getCounts()) });
+  } catch (e) {
+    console.error("visit error:", e.message);
+    res.status(500).json({ ok: false });
+  }
+});
+
+app.get("/api/visitors", async (_req, res) => {
+  if (!pool) return res.json({ ok: false });
+  try { res.json({ ok: true, ...(await getCounts()) }); }
+  catch { res.status(500).json({ ok: false }); }
+});
+
 app.use(express.static(path.join(__dirname, "public")));
 
 app.post("/api/check", async (req, res) => {
@@ -52,4 +107,6 @@ app.post("/api/check", async (req, res) => {
 
 app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
 
-app.listen(PORT, () => console.log(`WhatsApp Ban Checker Pro running on port ${PORT}`));
+initDb()
+  .catch((e) => console.error("DB init failed:", e.message))
+  .finally(() => app.listen(PORT, () => console.log(`WhatsApp Ban Checker Pro running on port ${PORT}`)));

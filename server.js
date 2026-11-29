@@ -9,11 +9,16 @@ const UPSTREAM_API = "https://wastatus-8mg57tmn.manus.space/v1/status";
 
 // ---- Visitor counter (Supabase / PostgreSQL) ----
 const pool = process.env.DATABASE_URL
-  ? new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false }, max: 5 })
+  ? new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false }, max: 1 })
   : null;
 
-async function initDb() {
-  if (!pool) return console.warn("DATABASE_URL not set - visitor counter disabled");
+let dbReady = null;
+function initDb() {
+  if (!dbReady) dbReady = createTable().catch((e) => { dbReady = null; throw e; });
+  return dbReady;
+}
+
+async function createTable() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS visitors (
       visitor_id TEXT PRIMARY KEY,
@@ -24,6 +29,7 @@ async function initDb() {
 }
 
 async function getCounts() {
+  await initDb();
   const { rows } = await pool.query("SELECT COUNT(*)::int AS visitors, COALESCE(SUM(visits),0)::int AS visits FROM visitors");
   return rows[0];
 }
@@ -36,7 +42,7 @@ function readCookie(req, name) {
 app.disable("x-powered-by");
 app.use(express.json({ limit: "8kb" }));
 app.post("/api/visit", async (req, res) => {
-  if (!pool) return res.json({ ok: false });
+  if (!pool) return res.json({ ok: false, reason: "DATABASE_URL is not set" });
   try {
     let id = readCookie(req, "vid");
     const isValid = id && /^[a-f0-9]{32}$/.test(id);
@@ -44,6 +50,7 @@ app.post("/api/visit", async (req, res) => {
       id = crypto.randomBytes(16).toString("hex");
       res.setHeader("Set-Cookie", `vid=${id}; Max-Age=31536000; Path=/; HttpOnly; SameSite=Lax`);
     }
+    await initDb();
     await pool.query(
       `INSERT INTO visitors (visitor_id) VALUES ($1)
        ON CONFLICT (visitor_id) DO UPDATE SET visits = visitors.visits + 1, last_seen = now()`,
@@ -52,14 +59,14 @@ app.post("/api/visit", async (req, res) => {
     res.json({ ok: true, ...(await getCounts()) });
   } catch (e) {
     console.error("visit error:", e.message);
-    res.status(500).json({ ok: false });
+    res.status(500).json({ ok: false, reason: e.message });
   }
 });
 
 app.get("/api/visitors", async (_req, res) => {
-  if (!pool) return res.json({ ok: false });
+  if (!pool) return res.json({ ok: false, reason: "DATABASE_URL is not set" });
   try { res.json({ ok: true, ...(await getCounts()) }); }
-  catch { res.status(500).json({ ok: false }); }
+  catch (e) { res.status(500).json({ ok: false, reason: e.message }); }
 });
 
 app.use(express.static(path.join(__dirname, "public")));
@@ -107,6 +114,8 @@ app.post("/api/check", async (req, res) => {
 
 app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
 
-initDb()
-  .catch((e) => console.error("DB init failed:", e.message))
-  .finally(() => app.listen(PORT, () => console.log(`WhatsApp Ban Checker Pro running on port ${PORT}`)));
+module.exports = app; // for Vercel
+
+if (require.main === module) {
+  app.listen(PORT, () => console.log(`WhatsApp Ban Checker Pro running on port ${PORT}`));
+}
